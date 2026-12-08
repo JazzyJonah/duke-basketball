@@ -5,19 +5,20 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 */6 * * *'
+
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
+
 concurrency:
   group: duke-pages
   cancel-in-progress: false
+
 jobs:
-  build-deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: write
+      pages: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,8 +26,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test test.cjs
-      - run: node refresh.cjs
+      - name: Run offline tests
+        run: node --test test.cjs
+      - name: Refresh ESPN data
+        run: node refresh.cjs
       - name: Preserve refreshed data
         run: |
           git config user.name 'duke-stats-bot'
@@ -36,10 +39,29 @@ jobs:
             git commit -m 'Refresh Duke data snapshot'
             git push origin main
           fi
-      - run: node build.cjs
+      - name: Build website
+        run: node build.cjs
+      - name: Verify website output
+        run: test -s public/index.html
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
         with:
+          name: github-pages
           path: public
-      - uses: actions/deploy-pages@v4
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
         id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
