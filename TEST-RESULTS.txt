@@ -1,0 +1,84 @@
+TAP version 13
+# Subtest: official Army score, clock, player box plus/minus and minutes reconcile
+ok 1 - official Army score, clock, player box plus/minus and minutes reconcile
+  ---
+  duration_ms: 3.456633
+  type: 'test'
+  ...
+# Subtest: all 17 official five-man units and individual margins
+ok 2 - all 17 official five-man units and individual margins
+  ---
+  duration_ms: 2.289843
+  type: 'test'
+  ...
+# Subtest: combinatorial conservation for each group size
+ok 3 - combinatorial conservation for each group size
+  ---
+  duration_ms: 2.432879
+  type: 'test'
+  ...
+# Subtest: all scoring transitions chronological, one scoring side, <=3 points
+ok 4 - all scoring transitions chronological, one scoring side, <=3 points
+  ---
+  duration_ms: 0.256737
+  type: 'test'
+  ...
+# Subtest: season totals, variance, coverage, estimates
+ok 5 - season totals, variance, coverage, estimates
+  ---
+  duration_ms: 0.764923
+  type: 'test'
+  ...
+# Subtest: malformed rotation and scoring mismatch are rejected
+ok 6 - malformed rotation and scoring mismatch are rejected
+  ---
+  duration_ms: 0.787227
+  type: 'test'
+  ...
+# Subtest: ESPN fixture, halftime reset, score reconciliation
+ok 7 - ESPN fixture, halftime reset, score reconciliation
+  ---
+  duration_ms: 2.032234
+  type: 'test'
+  ...
+# Subtest: ESPN ambiguous lineup withheld
+ok 8 - ESPN ambiguous lineup withheld
+  ---
+  duration_ms: 0.393523
+  type: 'test'
+  ...
+# Subtest: ESPN incomplete score withheld
+ok 9 - ESPN incomplete score withheld
+  ---
+  duration_ms: 0.343297
+  type: 'test'
+  ...
+# Subtest: ESPN same-clock substitution and scoring preserve order
+ok 10 - ESPN same-clock substitution and scoring preserve order
+  ---
+  duration_ms: 1.148142
+  type: 'test'
+  ...
+# Subtest: schedule filters non-Duke, unfinished and exhibition
+ok 11 - schedule filters non-Duke, unfinished and exhibition
+  ---
+  duration_ms: 23.201555
+  type: 'test'
+  ...
+# Subtest: sync preserves official fixture and retains snapshot on fetch errors
+ok 12 - sync preserves official fixture and retains snapshot on fetch errors
+  ---
+  duration_ms: 6.85081
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 122.459702
+PASS: offline Chromium 1280px: game, season, chart, filters, stints, CSV, responsive width, no JS exceptions
+PASS: offline Chromium 390px: game, season, chart, filters, stints, CSV, responsive width, no JS exceptions

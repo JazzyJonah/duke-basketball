@@ -1,0 +1,2 @@
+const fs=require('node:fs');const E=require('./site/engine.js');require('./site/data.js');const old=global.DUKE_DATA;
+(async()=>{try{const next=await E.sync(old,Number(process.env.SEASON||old.season),(i,n,o)=>console.log(`${i}/${n} ${o}`));fs.writeFileSync('./site/data.js','globalThis.DUKE_DATA='+JSON.stringify(next)+';\n');console.log('Coverage',next.games.length,next.games.filter(g=>g.stints).length);}catch(e){console.warn('Refresh failed; preserving snapshot:',e.message);}})();

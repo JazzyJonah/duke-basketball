@@ -1,0 +1,45 @@
+name: Duke stats refresh and Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: duke-pages
+  cancel-in-progress: false
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test test.cjs
+      - run: node refresh.cjs
+      - name: Preserve refreshed data
+        run: |
+          git config user.name 'duke-stats-bot'
+          git config user.email 'duke-stats-bot@users.noreply.github.com'
+          git add site/data.js
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh Duke data snapshot'
+            git push origin main
+          fi
+      - run: node build.cjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        id: deployment

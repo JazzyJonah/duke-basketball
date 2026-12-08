@@ -1,0 +1,17 @@
+# Duke Stats / 2026–27
+
+Dependency-free static dashboard, Duke men's basketball. Open `public/index.html` directly, or run `node build.cjs` to rebuild. Node 22 recommended. No server, API key, runtime libraries or third-party font downloads. The site contains a bundled data snapshot and can try ESPN refresh from the browser. ESPN is an unofficial endpoint and may be blocked by CORS, rate limits or schema changes.
+
+## Cloud deployment (GitHub Pages)
+1. Create a public GitHub repository and upload/extract the entire project, including the hidden `.github/workflows/pages.yml` file, on branch `main`.
+2. Settings → Pages → Build and deployment → Source → GitHub Actions. Enable Actions if needed, and allow the workflow to write repository contents. Branch protection must permit the snapshot update.
+3. Actions → Duke stats refresh and Pages → Run workflow. The deployment step reports the public URL. It is available without your computer. The workflow refreshes and republishes every six hours (GitHub schedules are best effort). You can also deploy only `public/index.html` using a static host such as Netlify Drop; that does not provide the scheduled update.
+
+## Data and interpretation
+- Bundled: official Duke Army game November 2, 2026 (84–50); nine season results through December 8, 2026. Other eight games are score-only until a successful feed refresh. Exact Army player seconds and +/- reconcile to official reporting within one second. Timeline uses the official scoring sequence; lineups are official rotations. The tweet images were not accessible and are not independently compared.
+- ESPN Duke team ID 150, public site API schedule and summary. Refresh uses completed games only, excludes exhibitions, and does not overwrite the official fixture. Incomplete substitutions, ambiguous period starters or non-reconciling totals are withheld. ESPN box minutes are typically rounded. This parser was tested on offline fixtures, not against live HTTP, which was unavailable in the build environment. Unknown values are not zero-filled for presentation where possible; season coverage is shown explicitly.
+- Groups include any subset of on-court players, not only contiguous substitution units. Each group's cumulative +/- is points for minus against during shared floor time; group totals overlap. Rates are normalized to 40 minutes, not per possession. Sample variance is across game-level rates, with fewer than two observations marked unavailable. Projection is a descriptive shrinkage estimate, not a betting forecast. Team ratings use estimated possessions. Data quality labels distinguish official, reconstructed, box-only and score-only.
+- `site/data.js` is the refreshable snapshot; `fixtures/seed.js` is immutable test data. `node refresh.cjs` attempts ESPN and preserves the existing snapshot on failure. Default refresh season is the snapshot's season (2027 means 2026–27); override with `SEASON=2028` when appropriate.
+
+## Tests
+`node --test test.cjs` runs the deterministic offline tests. `python browser_test.py` uses Python Playwright and Chromium (adjust executable path as needed), offline at desktop and mobile viewport widths. `TEST-RESULTS.txt` records the tests run at delivery. Browser tests use the actual built HTML via set_content; no external requests are needed. The GitHub workflow is supplied but has not been deployed or exercised against the live service.
