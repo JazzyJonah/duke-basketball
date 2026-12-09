@@ -28,7 +28,7 @@ jobs:
           node-version: '22'
       - name: Run offline tests
         run: node --test test.cjs
-      - name: Refresh ESPN data
+      - name: Refresh data and official fallback
         run: node refresh.cjs
       - name: Refresh historical 2026 season
         if: github.event_name != 'schedule'
@@ -50,6 +50,7 @@ jobs:
         run: |
           test -s public/index.html
           grep -q DukeReports public/index.html
+          grep -q duke-index-v6 public/index.html
       - uses: actions/configure-pages@v5
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
