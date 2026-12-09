@@ -1,24 +1,36 @@
-# Duke Stats / 2026–27
+# Blue Devil Index
 
-Dependency-free static dashboard, Duke men's basketball. Open `public/index.html` directly, or run `node build.cjs` to rebuild. Node 22 recommended. No server, API key, runtime libraries or third-party font downloads. The site contains a bundled data snapshot and can try public-feed refresh from the browser. ESPN is still the primary automated reconstruction source in this build and may be blocked by CORS, rate limits or schema changes. Exact tweet-style Army report cards are bundled locally as PNG assets and do not depend on refresh.
+A dependency-free Duke men's basketball dashboard. Open `public/index.html` directly or deploy the project to GitHub Pages.
 
-## Cloud deployment (GitHub Pages)
-1. Create a public GitHub repository and upload/extract the entire project, including the hidden `.github/workflows/pages.yml` file, on branch `main`.
-2. Settings → Pages → Build and deployment → Source → GitHub Actions. Enable Actions if needed, and allow the workflow to write repository contents. Branch protection must permit the snapshot update.
-3. Actions → Duke stats refresh and Pages → Run workflow. The deployment step reports the public URL. It is available without your computer. The workflow refreshes and republishes every six hours (GitHub schedules are best effort). You can also deploy the entire `public/` folder using a static host such as Netlify Drop; that does not provide the scheduled update.
+## Updating an existing repository
 
-## 2026 NCAA Tournament and postseason fix
-The season picker now includes a bundled 2025–26 archive (season ending 2026): all 38 scores, all four NCAA Tournament games with official Duke player box scores, 91 official NCAA LiveStats rotation intervals, exact published player minutes and plus/minus, and derived 2/3/4/5-man groups. Other 34 archive games start score-only; the historical refresh attempts to enrich them. NCAA games are labeled with the tournament round in the game picker. The initial historical game-flow chart shows official rotation-boundary scores, not every scoring event; ESPN can enrich it when the score reconciles. No invented shot locations. The original Army image cards are unchanged. A generated player-by-player rotation graphic with PNG export now works for every game with validated stints.
+1. Extract this ZIP. Copy its contents into your repository root, including the hidden `.github` directory and `site/reports.js`. Remove old `public/assets/cards` images; the site no longer uses them.
+2. Commit to `main`. Under Settings → Pages, ensure Source is GitHub Actions.
+3. Run **Duke stats refresh and Pages** in Actions. The workflow tests the code, refreshes the data, builds the site and deploys it. Scheduled refreshes run every six hours.
 
-- Regular and postseason ESPN schedule requests are merged and deduplicated; the March/April scoreboard is a second discovery route. These endpoints remain unofficial. The official 2026 archive is retained even if live refresh fails.
-- `SEASON=2026 node refresh.cjs` refreshes the historical archive without overwriting the current season. GitHub Actions attempts that on manual runs and pushes; scheduled runs refresh the current season. Offline coverage checks run before and after refresh and before deploying. The historical archive checks verify record, all four games, box totals, 91 rotation intervals and player-level minute/plus-minus reconciliation.
-- Source: [ACC 2025–26 results](https://theacc.com/schedule.aspx?schedule=4455) and official NCAA LiveStats game books linked on each tournament game. Official box minutes may differ by one second from the displayed rotation endpoints.
+## Reports
 
-## Data and interpretation
-- Bundled: official Duke Army game November 2, 2026 (84–50); nine season results through December 8, 2026. Other eight games are score-only until a successful feed refresh. Exact Army player seconds and +/- reconcile to official reporting within one second. Timeline uses the official scoring sequence; lineups are official rotations. Eight exact Army tweet-style pages are bundled locally (box score, game flow, shot chart, Duke's rotation, Duke's stints, and 2/3/4-man lineups) with download buttons for social posting.
-- ESPN Duke team ID 150, public site API schedule and summary. Refresh uses completed games only, excludes exhibitions, and does not overwrite the official fixture. Incomplete substitutions, ambiguous period starters or non-reconciling totals are withheld. ESPN box minutes are typically rounded. This parser was tested on offline fixtures, not against live HTTP, which was unavailable in the build environment. Unknown values are not zero-filled for presentation where possible; season coverage is shown explicitly.
-- Groups include any subset of on-court players, not only contiguous substitution units. Each group's cumulative +/- is points for minus against during shared floor time; group totals overlap. Rates are normalized to 40 minutes, not per possession. Sample variance is across game-level rates, with fewer than two observations marked unavailable. Projection is a descriptive shrinkage estimate, not a betting forecast. Team ratings use estimated possessions. Data quality labels distinguish official, reconstructed, box-only and score-only.
-- `site/data.js` is the refreshable snapshot; `fixtures/seed.js` is immutable test data. `node refresh.cjs` attempts ESPN and preserves the existing snapshot on failure. Default refresh season is the snapshot's season (2027 means 2026–27); override with `SEASON=2028` when appropriate.
+All games use the same nine report views: Box score, Game flow, Shot chart, Duke’s rotation, Duke’s stints and 2-, 3-, 4-, 5-man lineups. Reports are generated as SVG in the browser, not stored screenshots. Download PNG exports at up to 2× resolution; Copy image uses the browser clipboard where supported. Larger lineup tables are paginated at 32 rows. The rotation report includes the top 12 five-man units by minutes, with all units available in the five-man report. The game-level reports are separate from the interactive season and lineup tables.
 
-## Tests
-`node --test test.cjs` runs the deterministic offline tests. `python browser_test.py` uses Python Playwright and Chromium (adjust executable path as needed), offline at desktop and mobile viewport widths. `TEST-RESULTS.txt` records the tests run at delivery. Browser tests use the actual built HTML via set_content; no external requests are needed. The GitHub workflow is supplied but has not been exercised against the live service from this build environment. Live HTTP access was unavailable; the historical official reports were checked separately and the data import logic tested with offline fixtures. If `deploy-pages` reports that no `github-pages` artifact exists, confirm the `build` job completed successfully and that the `Upload Pages artifact` step ran in the same workflow run before re-running deployment.
+Rotation charts and stint tables split at halftime and overtime boundaries, even when the same players remain on the floor. Scoring is allocated using actual period scores. Unknown splits are marked unavailable, never prorated.
+
+## Data
+
+The bundled snapshot has 47 completed game results across the 2025–26 and 2026–27 seasons. Five games (Army and all four 2026 NCAA Tournament games) include official player box and rotation data. The NCAA Tournament archive retains all four games and 91 original rotation intervals. Army also includes supplemental numbers transcribed from the supplied reference graphics, with a separate reference source. Other games require enrichment by refresh.
+
+The refresh pipeline uses ESPN regular- and postseason schedules plus a tournament-date scoreboard fallback. It imports player/team box scores, play-by-play, validated rotations, and shooting locations when available and plausible. Lineup box fields are shown only when event counts reconcile to team totals or reference values are available. Shot zones, chance starts, and other advanced fields are unavailable when the source lacks them; dashes are not zeros. Historical official rotation data is preserved when refresh fails. The displayed estimates are not opponent-adjusted.
+
+Sources: [Duke Athletics](https://goduke.com/sports/mbball/schedule/), NCAA LiveStats, ESPN, [ACC 2025–26 results](https://theacc.com/schedule.aspx?schedule=4455), and the supplied [Army report reference](https://x.com/andreweatherman/status/2117434322273681461). Individual game source links appear in the dashboard.
+
+## Local build and testing
+
+Requires Node.js 22 or later. No npm install required.
+
+```sh
+node --test test.cjs
+node build.cjs
+node refresh.cjs
+SEASON=2026 node refresh.cjs
+```
+
+`python browser_test.py` requires Playwright and Chromium. `TEST-RESULTS.txt` records the offline checks. Live ESPN HTTP requests and GitHub Pages deployment were not exercised from the build environment. GitHub Actions checks the historical tournament archive before and after refresh.

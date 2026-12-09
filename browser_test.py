@@ -10,7 +10,12 @@ with sync_playwright() as p:
   assert page.locator('h1').inner_text()=='Duke vs. Army'
   assert '17 of 17' in page.locator('#lineupSub').inner_text()
   assert page.locator('#boxTable tbody tr').count()==12
-  assert page.locator('#rotations tbody tr').count()==22
+  assert page.locator('#rotations tbody tr').count()==23
+  assert page.locator('#rotations .rotation-track').count()==2
+  assert page.locator('#cards [data-card]').count()==9
+  for key in ['box','flow','shot','rotation','stints','2man','3man','4man','5man']:
+   page.locator(f'#cards [data-card={key!r}]').click();assert page.locator('#reportPreview svg').count()==1
+  page.locator('#cards [data-card=rotation]').click()
   page.get_by_role('button',name='2 man',exact=True).click();assert page.locator('#lineupTable tbody tr').count()>17
   page.locator('#find').fill('Boozer, Sarr');assert page.locator('#lineupTable tbody tr').count()==1
   page.locator('#min').fill('100');assert page.locator('#lineupTable tbody tr').count()==0
@@ -19,7 +24,7 @@ with sync_playwright() as p:
   page.locator('#chartRange').press('Home');assert 'Duke 0' in page.locator('#readout').inner_text()
   page.locator('#rotations [data-stint="0"]').click();assert '12–0 (+12)' in page.locator('#stintRead').inner_text()
   page.locator('#seasonTab').click();assert '7–2' in page.locator('.score').inner_text();assert '1/9 games with rotations' in page.locator('#lineupSub').inner_text()
-  page.locator('#gameTab').click();page.locator('#game').select_option('seed-11-05');assert page.locator('h1').inner_text()=='Duke vs. Coastal Carolina';assert 'No data' in page.locator('#boxTable').inner_text()
+  page.locator('#gameTab').click();page.locator('#game').select_option('seed-11-05');assert page.locator('h1').inner_text()=='Duke vs. Coastal Carolina';assert 'No data' in page.locator('#boxTable').inner_text();assert page.locator('#cards [data-card]').count()==9
   page.locator('#game').select_option('401909562');assert page.locator('h1').inner_text()=='Duke vs. Army'
   with page.expect_download() as dl: page.locator('#lineCSV').click()
   assert dl.value.suggested_filename=='duke-lineups.csv'
@@ -28,9 +33,9 @@ with sync_playwright() as p:
   assert page.locator('#game option').count()==38
   assert page.locator('#game option').filter(has_text='NCAA Tournament').count()==4
   assert page.locator('#boxTable tbody tr').count()==9
-  assert page.locator('#playerRotationSvg').count()==1
+  assert page.locator('#reportPreview svg').count()==1
   assert page.locator('#rotations tbody tr').count()==28
-  with page.expect_download() as img: page.locator('#rotationPNG').click()
+  with page.expect_download() as img: page.locator('#reportPNG').click()
   assert img.value.suggested_filename=='duke-rotation-2026-03-29.png'
   page.locator('#game').select_option(label='2026-03-19 · Siena · NCAA Tournament / First round · W 71–65');assert page.locator('#boxTable tbody tr').count()==7
   page.locator('#seasonTab').click();assert '35–3' in page.locator('.score').inner_text();assert '4/38 with box scores' in page.locator('#lineupSub').inner_text()
