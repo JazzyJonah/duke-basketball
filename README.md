@@ -48,3 +48,7 @@ For an existing deployment, apply the code-only update ZIP at the repository roo
 ## Deployment-only hotfix (v6.2)
 
 This update leaves the v6.1 renderer and data sources unchanged. Pushes build and publish the stored snapshot without fetching either season. Scheduled runs refresh the current season; manual runs can also select `historical` or `diagnostics`. Refreshes have bounded runtime and a failed refresh or snapshot commit does not block deployment. Snapshot writes are atomic; a timed-out refresh leaves the previous complete file available. The deployment smoke check verifies the HTML, script syntax, loaded datasets and latest-game report generation; incomplete tournament coverage is a warning, not a fatal error. The full offline suite remains available with `node --test test.cjs` and no longer depends on the shot chart's footer wording. A broken bundle or failed Pages upload/deployment still fails the workflow. Apply at the repository root; preserve existing snapshot files.
+
+## v6.5
+
+See `V6.5-UPDATE.md` for assist recovery, shot-distance validation and installation.
