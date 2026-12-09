@@ -2,221 +2,227 @@ TAP version 13
 # Subtest: official Army score, clock, player box plus/minus and minutes reconcile
 ok 1 - official Army score, clock, player box plus/minus and minutes reconcile
   ---
-  duration_ms: 5.791679
+  duration_ms: 4.645107
   type: 'test'
   ...
 # Subtest: all 17 official five-man units and individual margins
 ok 2 - all 17 official five-man units and individual margins
   ---
-  duration_ms: 3.787742
+  duration_ms: 3.43198
   type: 'test'
   ...
 # Subtest: combinatorial conservation for each group size
 ok 3 - combinatorial conservation for each group size
   ---
-  duration_ms: 3.661888
+  duration_ms: 4.045159
   type: 'test'
   ...
 # Subtest: all scoring transitions chronological, one scoring side, <=3 points
 ok 4 - all scoring transitions chronological, one scoring side, <=3 points
   ---
-  duration_ms: 0.330869
+  duration_ms: 0.497006
   type: 'test'
   ...
 # Subtest: season totals, variance, coverage, estimates
 ok 5 - season totals, variance, coverage, estimates
   ---
-  duration_ms: 1.04196
+  duration_ms: 1.628742
   type: 'test'
   ...
 # Subtest: malformed rotation and scoring mismatch are rejected
 ok 6 - malformed rotation and scoring mismatch are rejected
   ---
-  duration_ms: 1.004228
+  duration_ms: 2.4222
   type: 'test'
   ...
 # Subtest: ESPN fixture, halftime reset, score reconciliation
 ok 7 - ESPN fixture, halftime reset, score reconciliation
   ---
-  duration_ms: 5.681341
+  duration_ms: 19.182229
   type: 'test'
   ...
 # Subtest: ESPN ambiguous lineup withheld
 ok 8 - ESPN ambiguous lineup withheld
   ---
-  duration_ms: 1.323459
+  duration_ms: 1.937852
   type: 'test'
   ...
 # Subtest: ESPN incomplete score withheld
 ok 9 - ESPN incomplete score withheld
   ---
-  duration_ms: 0.798684
+  duration_ms: 1.396553
   type: 'test'
   ...
 # Subtest: ESPN same-clock substitution and scoring preserve order
 ok 10 - ESPN same-clock substitution and scoring preserve order
   ---
-  duration_ms: 1.197605
+  duration_ms: 1.473246
   type: 'test'
   ...
 # Subtest: schedule filters non-Duke, unfinished and exhibition
 ok 11 - schedule filters non-Duke, unfinished and exhibition
   ---
-  duration_ms: 20.50481
+  duration_ms: 21.175077
   type: 'test'
   ...
 # Subtest: sync preserves official fixture and retains snapshot on fetch errors
 ok 12 - sync preserves official fixture and retains snapshot on fetch errors
   ---
-  duration_ms: 4.674492
+  duration_ms: 3.954502
   type: 'test'
   ...
 # Subtest: 2026 archive contains all 38 games, 35–3 record and four NCAA Tournament box scores
 ok 13 - 2026 archive contains all 38 games, 35–3 record and four NCAA Tournament box scores
   ---
-  duration_ms: 0.680946
+  duration_ms: 1.081641
   type: 'test'
   ...
 # Subtest: explicit postseason query and scoreboard fallback recover every 2026 NCAA Tournament game without duplication
 ok 14 - explicit postseason query and scoreboard fallback recover every 2026 NCAA Tournament game without duplication
   ---
-  duration_ms: 1.501657
+  duration_ms: 2.565692
   type: 'test'
   ...
 # Subtest: postseason refresh retains all archived tournament boxes if summary is unavailable
 ok 15 - postseason refresh retains all archived tournament boxes if summary is unavailable
   ---
-  duration_ms: 1.840518
+  duration_ms: 2.215801
   type: 'test'
   ...
 # Subtest: all four 2026 NCAA Tournament rotation reports reconcile to official box minutes and plus/minus
 ok 16 - all four 2026 NCAA Tournament rotation reports reconcile to official box minutes and plus/minus
   ---
-  duration_ms: 5.672505
+  duration_ms: 9.217722
   type: 'test'
   ...
 # Subtest: every bundled game has all nine generated report views and no image dependencies
 ok 17 - every bundled game has all nine generated report views and no image dependencies
   ---
-  duration_ms: 64.646935
+  duration_ms: 112.156185
   type: 'test'
   ...
 # Subtest: halftime splits preserve scores, minutes and all player plus/minus for Army and all NCAA tournament games
 ok 18 - halftime splits preserve scores, minutes and all player plus/minus for Army and all NCAA tournament games
   ---
-  duration_ms: 1.056407
+  duration_ms: 2.297438
   type: 'test'
   ...
 # Subtest: Army starter lineup report matches reference scoring and shooting
 ok 19 - Army starter lineup report matches reference scoring and shooting
   ---
-  duration_ms: 0.660822
+  duration_ms: 0.790979
   type: 'test'
   ...
 # Subtest: period split without known boundary score never invents plus/minus
 ok 20 - period split without known boundary score never invents plus/minus
   ---
-  duration_ms: 0.154747
+  duration_ms: 0.279895
   type: 'test'
   ...
 # Subtest: ESPN team box fields are normalized and shot event counts classified
 ok 21 - ESPN team box fields are normalized and shot event counts classified
   ---
-  duration_ms: 0.539118
+  duration_ms: 1.125012
   type: 'test'
   ...
 # Subtest: NCAA court dimensions and shot values agree with the three-point line
 ok 22 - NCAA court dimensions and shot values agree with the three-point line
   ---
-  duration_ms: 0.850246
+  duration_ms: 1.165148
   type: 'test'
   ...
 # Subtest: raw ESPN shot coordinates are basket-relative and implausible dots are omitted without altering shot counts
 ok 23 - raw ESPN shot coordinates are basket-relative and implausible dots are omitted without altering shot counts
   ---
-  duration_ms: 0.563857
+  duration_ms: 0.883299
   type: 'test'
   ...
 # Subtest: shot rebound rates use identified rebounds and suppress inadequate coverage
 ok 24 - shot rebound rates use identified rebounds and suppress inadequate coverage
   ---
-  duration_ms: 0.588731
+  duration_ms: 0.758234
   type: 'test'
   ...
 # Subtest: all 2026 NCAA Tournament opponent boxes, official shot splits and ORB rates reconcile
 ok 25 - all 2026 NCAA Tournament opponent boxes, official shot splits and ORB rates reconcile
   ---
-  duration_ms: 4.160834
+  duration_ms: 6.567207
   type: 'test'
   ...
 # Subtest: opponent plus/minus can be reconstructed independently from substitutions and score events
 ok 26 - opponent plus/minus can be reconstructed independently from substitutions and score events
   ---
-  duration_ms: 2.43739
+  duration_ms: 2.62755
   type: 'test'
   ...
 # Subtest: legacy shot dots are never drawn; verified dots use their actual coordinates
 ok 27 - legacy shot dots are never drawn; verified dots use their actual coordinates
   ---
-  duration_ms: 2.174494
+  duration_ms: 1.397911
   type: 'test'
   ...
 # Subtest: shot coverage remains available if score timeline cannot reconcile
 ok 28 - shot coverage remains available if score timeline cannot reconcile
   ---
-  duration_ms: 1.088821
+  duration_ms: 1.464543
   type: 'test'
   ...
 # Subtest: Georgia final seed contains both player boxes and official shooting totals, plus team ORB rate
 ok 29 - Georgia final seed contains both player boxes and official shooting totals, plus team ORB rate
   ---
-  duration_ms: 1.804149
+  duration_ms: 2.154739
   type: 'test'
   ...
 # Subtest: Georgia supplement preserves existing rotations and fills missing opponent box
 ok 30 - Georgia supplement preserves existing rotations and fills missing opponent box
   ---
-  duration_ms: 1.163912
+  duration_ms: 0.230944
   type: 'test'
   ...
 # Subtest: ESPN player box combines categories, aliases and made/attempted fields
 ok 31 - ESPN player box combines categories, aliases and made/attempted fields
   ---
-  duration_ms: 0.293865
+  duration_ms: 0.55534
   type: 'test'
   ...
 # Subtest: player stint PTS/REB/AST carry through to merged intervals and mismatched fields stay absent
 ok 32 - player stint PTS/REB/AST carry through to merged intervals and mismatched fields stay absent
   ---
-  duration_ms: 1.366451
+  duration_ms: 2.187909
   type: 'test'
   ...
 # Subtest: generic rebound events classify missed-shot outcome by team, including team rebounds
 ok 33 - generic rebound events classify missed-shot outcome by team, including team rebounds
   ---
-  duration_ms: 0.350099
+  duration_ms: 0.400745
   type: 'test'
   ...
 # Subtest: secondary ESPN CDN restores missing opponent player table
 ok 34 - secondary ESPN CDN restores missing opponent player table
   ---
-  duration_ms: 0.376918
+  duration_ms: 0.448861
   type: 'test'
   ...
 # Subtest: independent official school box tables fill both teams and reject wrong final
 ok 35 - independent official school box tables fill both teams and reject wrong final
   ---
-  duration_ms: 5.326848
+  duration_ms: 5.726689
   type: 'test'
   ...
-1..35
-# tests 35
+# Subtest: complete validated shot locations take priority over aggregate zones in the shot chart
+ok 36 - complete validated shot locations take priority over aggregate zones in the shot chart
+  ---
+  duration_ms: 0.719922
+  type: 'test'
+  ...
+1..36
+# tests 36
 # suites 0
-# pass 35
+# pass 36
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 239.965644
+# duration_ms 381.785419
 PASS: offline Chromium 1280px: game, season, chart, filters, stints, CSV, responsive width, no JS exceptions
 PASS: offline Chromium 390px: game, season, chart, filters, stints, CSV, responsive width, no JS exceptions
