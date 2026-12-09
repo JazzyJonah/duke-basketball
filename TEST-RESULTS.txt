@@ -2,83 +2,107 @@ TAP version 13
 # Subtest: official Army score, clock, player box plus/minus and minutes reconcile
 ok 1 - official Army score, clock, player box plus/minus and minutes reconcile
   ---
-  duration_ms: 3.456633
+  duration_ms: 2.153796
   type: 'test'
   ...
 # Subtest: all 17 official five-man units and individual margins
 ok 2 - all 17 official five-man units and individual margins
   ---
-  duration_ms: 2.289843
+  duration_ms: 2.953364
   type: 'test'
   ...
 # Subtest: combinatorial conservation for each group size
 ok 3 - combinatorial conservation for each group size
   ---
-  duration_ms: 2.432879
+  duration_ms: 2.731559
   type: 'test'
   ...
 # Subtest: all scoring transitions chronological, one scoring side, <=3 points
 ok 4 - all scoring transitions chronological, one scoring side, <=3 points
   ---
-  duration_ms: 0.256737
+  duration_ms: 0.263268
   type: 'test'
   ...
 # Subtest: season totals, variance, coverage, estimates
 ok 5 - season totals, variance, coverage, estimates
   ---
-  duration_ms: 0.764923
+  duration_ms: 0.691055
   type: 'test'
   ...
 # Subtest: malformed rotation and scoring mismatch are rejected
 ok 6 - malformed rotation and scoring mismatch are rejected
   ---
-  duration_ms: 0.787227
+  duration_ms: 0.78024
   type: 'test'
   ...
 # Subtest: ESPN fixture, halftime reset, score reconciliation
 ok 7 - ESPN fixture, halftime reset, score reconciliation
   ---
-  duration_ms: 2.032234
+  duration_ms: 1.847824
   type: 'test'
   ...
 # Subtest: ESPN ambiguous lineup withheld
 ok 8 - ESPN ambiguous lineup withheld
   ---
-  duration_ms: 0.393523
+  duration_ms: 0.497982
   type: 'test'
   ...
 # Subtest: ESPN incomplete score withheld
 ok 9 - ESPN incomplete score withheld
   ---
-  duration_ms: 0.343297
+  duration_ms: 0.415819
   type: 'test'
   ...
 # Subtest: ESPN same-clock substitution and scoring preserve order
 ok 10 - ESPN same-clock substitution and scoring preserve order
   ---
-  duration_ms: 1.148142
+  duration_ms: 1.151821
   type: 'test'
   ...
 # Subtest: schedule filters non-Duke, unfinished and exhibition
 ok 11 - schedule filters non-Duke, unfinished and exhibition
   ---
-  duration_ms: 23.201555
+  duration_ms: 15.7238
   type: 'test'
   ...
 # Subtest: sync preserves official fixture and retains snapshot on fetch errors
 ok 12 - sync preserves official fixture and retains snapshot on fetch errors
   ---
-  duration_ms: 6.85081
+  duration_ms: 2.892483
   type: 'test'
   ...
-1..12
-# tests 12
+# Subtest: 2026 archive contains all 38 games, 35–3 record and four NCAA Tournament box scores
+ok 13 - 2026 archive contains all 38 games, 35–3 record and four NCAA Tournament box scores
+  ---
+  duration_ms: 0.765127
+  type: 'test'
+  ...
+# Subtest: explicit postseason query and scoreboard fallback recover every 2026 NCAA Tournament game without duplication
+ok 14 - explicit postseason query and scoreboard fallback recover every 2026 NCAA Tournament game without duplication
+  ---
+  duration_ms: 1.022927
+  type: 'test'
+  ...
+# Subtest: postseason refresh retains all archived tournament boxes if summary is unavailable
+ok 15 - postseason refresh retains all archived tournament boxes if summary is unavailable
+  ---
+  duration_ms: 1.292043
+  type: 'test'
+  ...
+# Subtest: all four 2026 NCAA Tournament rotation reports reconcile to official box minutes and plus/minus
+ok 16 - all four 2026 NCAA Tournament rotation reports reconcile to official box minutes and plus/minus
+  ---
+  duration_ms: 4.230575
+  type: 'test'
+  ...
+1..16
+# tests 16
 # suites 0
-# pass 12
+# pass 16
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 122.459702
+# duration_ms 121.608189
 PASS: offline Chromium 1280px: game, season, chart, filters, stints, CSV, responsive width, no JS exceptions
 PASS: offline Chromium 390px: game, season, chart, filters, stints, CSV, responsive width, no JS exceptions

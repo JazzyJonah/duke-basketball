@@ -23,6 +23,18 @@ with sync_playwright() as p:
   page.locator('#game').select_option('401909562');assert page.locator('h1').inner_text()=='Duke vs. Army'
   with page.expect_download() as dl: page.locator('#lineCSV').click()
   assert dl.value.suggested_filename=='duke-lineups.csv'
+  page.locator('#season').select_option('2026');assert page.locator('h1').inner_text()=='Duke vs. UConn'
+  assert 'ncaa tournament' in page.locator('#overview').inner_text().lower()
+  assert page.locator('#game option').count()==38
+  assert page.locator('#game option').filter(has_text='NCAA Tournament').count()==4
+  assert page.locator('#boxTable tbody tr').count()==9
+  assert page.locator('#playerRotationSvg').count()==1
+  assert page.locator('#rotations tbody tr').count()==28
+  with page.expect_download() as img: page.locator('#rotationPNG').click()
+  assert img.value.suggested_filename=='duke-rotation-2026-03-29.png'
+  page.locator('#game').select_option(label='2026-03-19 · Siena · NCAA Tournament / First round · W 71–65');assert page.locator('#boxTable tbody tr').count()==7
+  page.locator('#seasonTab').click();assert '35–3' in page.locator('.score').inner_text();assert '4/38 with box scores' in page.locator('#lineupSub').inner_text()
+  page.locator('#season').select_option('2027');assert page.locator('#game option').count()==9
   assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
   assert not errors,errors
   if width==1280: page.screenshot(path='/tmp/duke-preview.png',full_page=False)
