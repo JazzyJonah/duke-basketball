@@ -35,6 +35,11 @@ with sync_playwright() as p:
   assert page.locator('#boxTable tbody tr').count()==9
   assert page.locator('#reportPreview svg').count()==1
   assert page.locator('#rotations tbody tr').count()==28
+  page.locator('#cards [data-card=shot]').click();assert '17-30' in page.locator('#reportPreview svg').text_content();assert '18-31' in page.locator('#reportPreview svg').text_content();assert page.get_by_role('link',name='Official Duke shot chart').get_attribute('href').endswith('#page=19')
+  with page.expect_download() as shot: page.locator('#reportPNG').click()
+  assert shot.value.suggested_filename=='duke-shot-2026-03-29.png'
+  page.locator('#cards [data-card=box]').click();assert 'T. Reed Jr.' in page.locator('#reportPreview svg').text_content()
+  page.locator('#cards [data-card=rotation]').click()
   with page.expect_download() as img: page.locator('#reportPNG').click()
   assert img.value.suggested_filename=='duke-rotation-2026-03-29.png'
   page.locator('#game').select_option(label='2026-03-19 · Siena · NCAA Tournament / First round · W 71–65');assert page.locator('#boxTable tbody tr').count()==7
