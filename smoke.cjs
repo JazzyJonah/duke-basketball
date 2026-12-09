@@ -4,7 +4,7 @@ const html=fs.readFileSync('public/index.html','utf8');
 assert.ok(html.includes('</html>'),'Incomplete HTML');
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]);
 assert.equal(scripts.length,6,'Missing bundled scripts');
-const context=vm.createContext({console});
+const context=vm.createContext({console,structuredClone});
 for(const [i,script] of scripts.entries()){const compiled=new vm.Script(script,{filename:`bundle-${i}.js`});if(i<scripts.length-1)compiled.runInContext(context);}
 const {DUKE_DATA,DUKE_ARCHIVE_2026,DukeReports}=context;
 assert.ok(DUKE_DATA?.games?.length,'No current games');
