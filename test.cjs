@@ -75,3 +75,47 @@ function georgiaAssistFixture(){const A=require('./site/assists.cjs');require('.
 test('Georgia CBS assist recovery reconciles every player, both Sarr assists and all five lineup sizes',()=>{const A=require('./site/assists.cjs'),g=georgiaAssistFixture();assert.equal(A.complete(g),false);const q=A.applyKnown({games:[g]}).games[0];assert.ok(A.complete(q));assert.equal(E.sum(q.stints,s=>s.stats.ast),15);const sarr=R.playerStints(q).find(p=>p.id==='Dame Sarr');assert.deepEqual(sarr.parts.map(p=>p.ast),[0,0,0,0,2]);for(let k=1;k<=5;k++){const rs=R.lineupRows(q,k);assert.ok(rs.every(r=>Number.isInteger(r.ast)));assert.equal(E.sum(rs,r=>r.ast),15*E.comb([1,2,3,4,5],k).length);}assert.equal(A.recoverRows(g,A.GEORGIA_ASSISTS.slice(1),A.GEORGIA_URL),null);});
 test('CBS HTML parser, schedule discovery and second-source totals',()=>{const A=require('./site/assists.cjs'),g=georgiaAssistFixture();const html=A.GEORGIA_ASSISTS.map(r=>`<tr><td>${Math.floor(r.remaining/60)}:${String(r.remaining%60).padStart(2,'0')}</td><td>+2</td><td>${r.shooter} makes field goal (${r.assister} assists)</td><td>${r.score.join('-')}</td></tr>`).join('');assert.equal(A.rows(html).length,15);const q=A.recover(g,html,A.GEORGIA_URL);assert.ok(A.complete(q));assert.deepEqual(A.links('<a href="/NCAAB_20261208_UGA%40DUKE/">Georgia</a>'),['NCAAB_20261208_UGA@DUKE']);});
 test('reported shot distance is independently checked without shifting valid coordinates',()=>{const s=E.shotEvent({shootingPlay:true,scoringPlay:true,pointsAttempted:3,coordinate:{x:25,y:25},text:'John Blackwell makes 25-foot three point jumper'},'duke','Blackwell');assert.equal(s.y,E.COURT.hoop+25);assert.ok(E.validShotLocation(s));assert.ok(!E.validShotLocation({...s,y:s.y+5.25}));assert.ok(!E.validShotLocation({...s,desc:'22-foot three point jumper'}));assert.ok(E.validShotLocation({...s,desc:'three point jumper'}));});
+
+// Live Dec 21, 2026 ESPN and two school payloads, compacted to their factual game fields.
+const TX=require('./fixtures/texas-tech-espn.json'),TXR=require('./site/rotations.cjs'),txfs=require('node:fs');
+const txHtml=source=>txfs.readFileSync(__dirname+'/fixtures/texas-tech-'+source+'-sidearm.html','utf8');
+const txKey=g=>g.stints.map(s=>[s.start,s.end,s.ids.slice().sort(),s.forPts,s.against]);
+test('Texas Tech ESPN DNP inconsistency: Jacob played 17 seconds and all rotations reconcile',()=>{
+ const dnp=TX.summary.boxscore.players.find(t=>t.team.id==='150').statistics[0].athletes.find(p=>p.athlete.id==='5176286');
+ assert.equal(dnp.didNotPlay,true);assert.ok(TX.summary.plays.some(p=>p.text==='Jacob Theodosiou subbing in for Duke'&&p.clock.displayValue==='0:17'));
+ const q=E.fromESPN(TX.summary,TX.game);
+ assert.equal(q.quality,'espn-reconciled',q.notes.join('; '));assert.deepEqual(E.validate(q),[]);assert.equal(q.stints.length,17);
+ assert.equal(q.players.find(p=>p.name==='Jacob Theodosiou').sec,17);assert.equal(q.players.find(p=>p.name==='Jacob Theodosiou').pm,0);
+ assert.equal(E.sum(q.players,p=>p.sec),12000);assert.equal(E.sum(q.players,p=>p.pm),100);assert.deepEqual(q.halfScore,[31,28]);
+ assert.equal(E.groups([q],5).length,16);assert.ok(E.validBoxPM(q.opponentPlayers,-20));assert.ok(require('./site/assists.cjs').complete(q));
+ assert.ok(!R.report(q,'rotation').svg.includes('Rotation data unavailable'));
+});
+test('Duke and Texas Tech official SIDEARM logs independently agree with repaired ESPN for every stint',()=>{
+ const a=E.fromESPN(TX.summary,TX.game),b=TXR.recover(txHtml('duke'),TX.game,TXR.DUKE),c=TXR.recover(txHtml('texastech'),TX.game,TXR.TECH);
+ for(const q of [b,c]){assert.equal(q.quality,'sidearm-reconciled');assert.deepEqual(txKey(q),txKey(a));assert.deepEqual(E.validate(q),[]);assert.ok(require('./site/assists.cjs').complete(q));assert.equal(E.sum(q.opponentPlayers,p=>p.sec),12000);
+ for(const k of [1,2,3,4,5]){const rows=E.groups([q],k),n=E.comb([1,2,3,4,5],k).length;assert.equal(E.sum(rows,r=>r.sec),2400*n);assert.equal(E.sum(rows,r=>r.pm),20*n);}
+ assert.deepEqual(q.players.map(p=>[p.name,p.sec,p.pm]).sort(),a.players.map(p=>[p.name,p.sec,p.pm]).sort());
+ assert.ok(!R.report(q,'rotation').svg.includes('Rotation data unavailable'));}
+});
+test('official backup rejects wrong date, wrong score, missing substitution and corrupted scoring',()=>{
+ assert.throws(()=>TXR.recover(txHtml('duke'),{...TX.game,date:'2026-12-20'},TXR.DUKE));
+ assert.throws(()=>TXR.recover(txHtml('duke'),{...TX.game,duke:69},TXR.DUKE));
+ const root=TXR.rootFromHTML(txHtml('duke'),TX.game),broken=structuredClone(root);broken.periodsWithPlays[1].plays=broken.periodsWithPlays[1].plays.filter(p=>!(p.action==='SUB'&&p.type==='IN'&&p.checkname==='THEODOSIOU,JACOB'));
+ assert.throws(()=>TXR.recoverRoot(broken,TX.game,TXR.DUKE));
+ const score=structuredClone(root);score.periodsWithPlays[0].plays.find(p=>p.action==='GOOD').homeScore='99';assert.throws(()=>TXR.recoverRoot(score,TX.game,TXR.DUKE));
+});
+test('DNP correction does not conceal player actions or unidentified substitutions',()=>{
+ const j=structuredClone(TX.summary);const late=j.plays.find(p=>p.text==='Jacob Theodosiou subbing in for Duke');late.participants[0].athlete.id='unknown';assert.ok(!E.fromESPN(j,TX.game).stints);
+ const q=structuredClone(TX.summary);const p=q.plays.find(p=>p.text==='Jacob Theodosiou subbing in for Duke');const i=q.plays.indexOf(p);q.plays.splice(i+1,0,{...p,id:'sarr-foul',text:'Foul on Jacob Theodosiou.',type:{text:'Personal Foul'}});assert.ok(!E.fromESPN(q,TX.game).stints);
+});
+test('school refresh tries Texas Tech Athletics if Duke and schedule fail; preserves existing rotations',async()=>{
+ const O=require('./site/official.cjs'),calls=[],snapshot={season:2027,games:[{...TX.game,quality:'box-only'}]};
+ const q=await O.enrich(snapshot,async url=>{calls.push(url);if(url!==TXR.TECH)throw Error('offline');return {ok:true,text:async()=>txHtml('texastech')};},()=>{});
+ assert.ok(calls.includes(TXR.DUKE)&&calls.includes(TXR.TECH));assert.equal(q.games[0].rotationSource,TXR.TECH);assert.deepEqual(E.validate(q.games[0]),[]);
+ const good=E.fromESPN(TX.summary,TX.game),old=txKey(good);await O.enrich({season:2027,games:[good]},async()=>{throw Error('offline');},()=>{});assert.deepEqual(txKey(good),old);
+});
+test('offline replay restores just the matching missing Texas Tech game; retains shot data and leaves other games intact',()=>{
+ const before={...TX.game,quality:'box-only',shots:{duke:[{x:1,y:5.25}],opp:[]}},other={id:'other',date:'2026-12-20',opp:'Other',duke:80,oppScore:60};
+ const data={season:2027,games:[other,before]};TXR.applyKnown(data);assert.equal(data.games[0],other);assert.deepEqual(data.games[1].shots,{duke:[{x:1,y:5.25}],opp:[]});assert.deepEqual(E.validate(data.games[1]),[]);
+ const stints=data.games[1].stints;TXR.applyKnown(data);assert.equal(data.games[1].stints,stints);
+});
